@@ -1,0 +1,8 @@
+.env
+node_modules/
+Velam.json
+package.json
+package-lock.json
+*.pdf
+.postman/
+postman/

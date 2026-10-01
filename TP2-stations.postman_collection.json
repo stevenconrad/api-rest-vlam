@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "API Stations Velam_MS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/stations" },
+    { "key": "validKey", "value": "2" }
+  ],
+  "item": [
+    { "name": "GET /api/stations - liste (200)", "request": { "method": "GET", "url": "{{baseUrl}}" } },
+    { "name": "GET /api/stations/abc - id mal formé (400)", "request": { "method": "GET", "url": "{{baseUrl}}/abc" } },
+    { "name": "GET /api/stations/9999999 - id inexistant (404)", "request": { "method": "GET", "url": "{{baseUrl}}/9999999" } },
+    {
+      "name": "POST /api/stations - tous les champs (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "raw", "raw": "{\n  \"key\": 999,\n  \"number\": 999,\n  \"name\": \"Station Test\",\n  \"bike_stands\": 20,\n  \"available_bikes\": 5,\n  \"available_bike_stands\": 15,\n  \"address\": \"Rue de Test\",\n  \"bonus\": false,\n  \"last_update\": 1654282004000,\n  \"contract_name\": \"amiens\",\n  \"banking\": true,\n  \"status\": \"OPEN\",\n  \"lng\": 2.29,\n  \"lat\": 49.89,\n  \"date\": \"2026-09-18T10:00:00.000Z\"\n}" }
+      }
+    },
+    {
+      "name": "POST /api/stations - champ date absent (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "raw", "raw": "{\n  \"key\": 998,\n  \"number\": 998,\n  \"name\": \"Station Sans Date\",\n  \"bike_stands\": 20,\n  \"available_bikes\": 5,\n  \"available_bike_stands\": 15,\n  \"address\": \"Rue de Test\",\n  \"bonus\": false,\n  \"last_update\": 1654282004000,\n  \"contract_name\": \"amiens\",\n  \"banking\": true,\n  \"status\": \"OPEN\",\n  \"lng\": 2.29,\n  \"lat\": 49.89\n}" }
+      }
+    },
+    {
+      "name": "POST /api/stations - champ obligatoire vide (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": { "mode": "raw", "raw": "{\n  \"key\": 997,\n  \"number\": 997,\n  \"name\": \"\",\n  \"bike_stands\": 20,\n  \"available_bikes\": 5,\n  \"available_bike_stands\": 15,\n  \"address\": \"Rue de Test\",\n  \"bonus\": false,\n  \"last_update\": 1654282004000,\n  \"contract_name\": \"amiens\",\n  \"banking\": true,\n  \"status\": \"OPEN\",\n  \"lng\": 2.29,\n  \"lat\": 49.89,\n  \"date\": \"2026-09-18T10:00:00.000Z\"\n}" }
+      }
+    },
+    {
+      "name": "PUT /api/stations/:id - document complet (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/{{validKey}}",
+        "body": { "mode": "raw", "raw": "{\n  \"key\": 2,\n  \"number\": 2,\n  \"name\": \"02- LES HALLES\",\n  \"bike_stands\": 20,\n  \"available_bikes\": 10,\n  \"available_bike_stands\": 10,\n  \"address\": \"Rue J Natiere\",\n  \"bonus\": false,\n  \"last_update\": 1654282004000,\n  \"contract_name\": \"amiens\",\n  \"banking\": true,\n  \"status\": \"OPEN\",\n  \"lng\": 2.295043974872919,\n  \"lat\": 49.896032388592566,\n  \"date\": \"2022-06-03T18:54:36.000Z\"\n}" }
+      }
+    },
+    {
+      "name": "PUT /api/stations/:id - un seul champ (400)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/{{validKey}}",
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"CLOSED\"\n}" }
+      }
+    },
+    {
+      "name": "PATCH /api/stations/:id - un champ modifié (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/{{validKey}}",
+        "body": { "mode": "raw", "raw": "{\n  \"available_bikes\": 3\n}" }
+      }
+    },
+    {
+      "name": "PATCH /api/stations/:id - champ obligatoire vidé (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/{{validKey}}",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"\"\n}" }
+      }
+    },
+    {
+      "name": "PATCH /api/stations/:id - date invalide (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/{{validKey}}",
+        "body": { "mode": "raw", "raw": "{\n  \"date\": \"pas une date\"\n}" }
+      }
+    },
+    { "name": "DELETE /api/stations/:id - station existante (200)", "request": { "method": "DELETE", "url": "{{baseUrl}}/999" } },
+    { "name": "DELETE /api/stations/:id - même requête rejouée (404)", "request": { "method": "DELETE", "url": "{{baseUrl}}/999" } }
+  ]
+}
